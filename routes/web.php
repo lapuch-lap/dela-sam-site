@@ -5,27 +5,23 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ToolController;
 use App\Http\Controllers\AdminOrderController;
 use App\Http\Controllers\OrderController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
+use Illuminate\Support\Facades\Route;
 
-
-Route::get('/about', [PageController::class, 'about'])->name('about');
-
-
-Route::middleware(['auth', 'admin'])->group(function () {
-    Route::get('/admin/about', [PageController::class, 'editAbout'])->name('admin.about.edit');
-    Route::post('/admin/about', [PageController::class, 'updateAbout'])->name('admin.about.update');
-});
-
+// --- ОБЩИЕ МАРШРУТЫ ---
 Route::get('/', function () {
     return redirect()->route('login');
 });
+
+// Публичная страница "О компании"
+Route::get('/about', [PageController::class, 'about'])->name('about');
 
 Route::get('/dashboard', function () {
     $tools = \App\Models\Tool::all();
     return view('dashboard', compact('tools'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// --- ЛИЧНЫЙ КАБИНЕТ И ЗАКАЗЫ КЛИЕНТОВ ---
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -35,18 +31,24 @@ Route::middleware('auth')->group(function () {
     Route::post('/order/{tool}', [OrderController::class, 'store'])->name('orders.store');
 });
 
-// Маршруты только для администратора
-Route::middleware(['auth', 'admin'])->group(function () {
-    Route::get('/admin', [AdminController::class, 'index'])->name('admin.panel');
+// --- АДМИН-ПАНЕЛЬ ---
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     
+    // Главная страница админки
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+
     // Управление инструментами
-    Route::get('/admin/tools', [ToolController::class, 'index'])->name('admin.tools.index');
-    Route::get('/admin/tools/create', [ToolController::class, 'create'])->name('admin.tools.create');
-    Route::post('/admin/tools', [ToolController::class, 'store'])->name('admin.tools.store');
+    Route::get('tools', [ToolController::class, 'index'])->name('tools.index');
+    Route::get('tools/create', [ToolController::class, 'create'])->name('tools.create');
+    Route::post('tools', [ToolController::class, 'store'])->name('tools.store');
     
-    // Управление заказами (используем index, а не dexing)
-    Route::get('/admin/orders', [AdminOrderController::class, 'index'])->name('admin.orders.index');
-    Route::patch('/admin/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('admin.orders.updateStatus');
+    // Управление заказами
+    Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::patch('orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.updateStatus');
+
+    // Редактирование страницы "О компании" (для админа)
+    Route::get('about', [PageController::class, 'editAbout'])->name('about.edit');
+    Route::post('about', [PageController::class, 'updateAbout'])->name('about.update');
 });
 
 require __DIR__.'/auth.php';

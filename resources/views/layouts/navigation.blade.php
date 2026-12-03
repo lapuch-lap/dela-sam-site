@@ -1,32 +1,28 @@
-<nav x-data="{ open: false }" class="bg-black border-b-4 border-yellow-500">
+<nav x-data="{ open: false }" class="bg-black border-b border-neutral-800">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
-                        <!-- Место под ваш логотип -->
-                        <img src="{{ asset('images/logo.png') }}" alt="Делай Сам" class="h-10 w-auto">
-                        <span class="text-2xl font-black text-yellow-500 tracking-wider hover:text-yellow-400 transition hidden sm:block">
-                            ДЕЛАЙ САМ
-                        </span>
+                    <a href="{{ route('dashboard') }}">
+                        <!-- Если у вас есть логотип, замените этот svg на свой -->
+                        <span class="text-yellow-500 font-black text-xl tracking-wider uppercase">ToolRent</span>
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-white hover:text-yellow-500">
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-gray-300 hover:text-yellow-500 focus:text-yellow-500">
                         {{ __('Каталог') }}
                     </x-nav-link>
                     
-                    <x-nav-link :href="route('about')" :active="request()->routeIs('about')" class="text-white hover:text-yellow-500">
+                    <x-nav-link :href="route('about')" :active="request()->routeIs('about')" class="text-gray-300 hover:text-yellow-500 focus:text-yellow-500">
                         {{ __('О компании') }}
                     </x-nav-link>
-                    
-                    <!-- Ссылка только для админа -->
-                    @if(Auth::user()->is_admin)
-                        <x-nav-link :href="route('admin.panel')" :active="request()->routeIs('admin.panel')" class="text-yellow-500 hover:text-yellow-400 font-bold">
+
+                    @if(auth()->user()->is_admin)
+                        <x-nav-link :href="route('admin.index')" :active="request()->routeIs('admin.*')" class="text-gray-300 hover:text-yellow-500 focus:text-yellow-500">
                             {{ __('Админ-панель') }}
                         </x-nav-link>
                     @endif
@@ -37,7 +33,7 @@
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-gray-600 text-sm leading-4 font-medium rounded-md text-white bg-gray-800 hover:text-yellow-500 hover:border-yellow-500 focus:outline-none transition ease-in-out duration-150">
+                        <button class="inline-flex items-center px-4 py-2 bg-neutral-900 border border-neutral-700 text-sm leading-4 font-bold text-white rounded-md hover:border-yellow-500 hover:text-yellow-500 focus:outline-none focus:border-yellow-500 transition ease-in-out duration-150">
                             <div>{{ Auth::user()->login ?? Auth::user()->name }}</div>
 
                             <div class="ms-1">
@@ -49,14 +45,17 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
+                        <!-- Ссылки в дропдауне -->
+                        <x-dropdown-link :href="route('profile.edit')" class="text-gray-300 hover:text-yellow-500 focus:text-yellow-500">
                             {{ __('Профиль') }}
                         </x-dropdown-link>
 
                         <!-- Authentication -->
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">
+                            <x-dropdown-link :href="route('logout')"
+                                    onclick="event.preventDefault(); this.closest('form').submit();"
+                                    class="text-gray-300 hover:text-red-500 focus:text-red-500">
                                 {{ __('Выйти') }}
                             </x-dropdown-link>
                         </form>
@@ -64,9 +63,9 @@
                 </x-dropdown>
             </div>
 
-            <!-- Hamburger -->
+            <!-- Hamburger (для мобильных) -->
             <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-yellow-500 hover:bg-gray-900 focus:outline-none transition duration-150 ease-in-out">
+                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-yellow-500 hover:bg-neutral-900 focus:outline-none focus:bg-neutral-900 focus:text-yellow-500 transition duration-150 ease-in-out">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -76,40 +75,42 @@
         </div>
     </div>
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden bg-black">
+    <!-- Responsive Navigation Menu (Мобилка) -->
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden bg-black border-t border-neutral-800">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-white hover:text-yellow-500">
+            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-gray-300 hover:text-yellow-500 hover:bg-neutral-900">
                 {{ __('Каталог') }}
             </x-responsive-nav-link>
             
-            <x-responsive-nav-link :href="route('about')" :active="request()->routeIs('about')" class="text-white hover:text-yellow-500">
+            <x-responsive-nav-link :href="route('about')" :active="request()->routeIs('about')" class="text-gray-300 hover:text-yellow-500 hover:bg-neutral-900">
                 {{ __('О компании') }}
             </x-responsive-nav-link>
-            
-            @if(Auth::user()->is_admin)
-                <x-responsive-nav-link :href="route('admin.panel')" :active="request()->routeIs('admin.panel')" class="text-yellow-500 font-bold">
+
+            @if(auth()->user()->is_admin)
+                <x-responsive-nav-link :href="route('admin.index')" :active="request()->routeIs('admin.*')" class="text-gray-300 hover:text-yellow-500 hover:bg-neutral-900">
                     {{ __('Админ-панель') }}
                 </x-responsive-nav-link>
             @endif
         </div>
 
         <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t border-gray-600">
+        <div class="pt-4 pb-1 border-t border-neutral-800">
             <div class="px-4">
                 <div class="font-medium text-base text-white">{{ Auth::user()->login ?? Auth::user()->name }}</div>
                 <div class="font-medium text-sm text-gray-400">{{ Auth::user()->email }}</div>
             </div>
 
             <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')" class="text-white hover:text-yellow-500">
+                <x-responsive-nav-link :href="route('profile.edit')" class="text-gray-300 hover:text-yellow-500 hover:bg-neutral-900">
                     {{ __('Профиль') }}
                 </x-responsive-nav-link>
 
                 <!-- Authentication -->
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <x-responsive-nav-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();" class="text-white hover:text-yellow-500">
+                    <x-responsive-nav-link :href="route('logout')"
+                            onclick="event.preventDefault(); this.closest('form').submit();"
+                            class="text-gray-300 hover:text-red-500 hover:bg-neutral-900">
                         {{ __('Выйти') }}
                     </x-responsive-nav-link>
                 </form>

@@ -7,14 +7,14 @@
 
     <div class="py-12 bg-black min-h-screen">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            
+
             @if(session('success'))
                 <div class="mb-4 p-4 bg-yellow-500 text-black rounded font-bold">
                     {{ session('success') }}
                 </div>
             @endif
 
-            <div class="bg-gray-950 overflow-hidden shadow-xl sm:rounded-lg border border-gray-800">
+            <div class="bg-neutral-900 overflow-hidden shadow-xl sm:rounded-lg border border-neutral-800">
                 <div class="p-6 text-gray-100">
                     @if($orders->isEmpty())
                         <p class="text-center text-gray-400">Заказов пока нет.</p>
@@ -33,7 +33,7 @@
                                 </thead>
                                 <tbody>
                                     @foreach($orders as $order)
-                                        <tr class="border-b border-gray-800 hover:bg-gray-900 transition">
+                                        <tr class="border-b border-neutral-800 hover:bg-neutral-800 transition">
                                             <td class="py-3 px-4">{{ $order->id }}</td>
                                             <td class="py-3 px-4">
                                                 <div class="font-bold text-white">{{ $order->user->login ?? $order->user->name }}</div>
@@ -50,12 +50,13 @@
                                                 @endif
                                             </td>
                                             <td class="py-3 px-4">
-                                                <span class="px-2 py-1 rounded text-xs font-bold 
-                                                    @if($order->status == 'Подготавливается') bg-yellow-500 text-black 
-                                                    @elseif($order->status == 'В ожидании') bg-gray-600 text-white 
-                                                    @elseif($order->status == 'Доставляется') bg-blue-600 text-white 
-                                                    @elseif($order->status == 'Доставлен') bg-green-600 text-white 
-                                                    @elseif($order->status == 'Получен') bg-emerald-600 text-white @endif">
+                                                <span class="px-2 py-1 rounded text-xs font-bold
+                                                    @if($order->status == 'Подготавливается') bg-yellow-500 text-black
+                                                    @elseif($order->status == 'В ожидании') bg-gray-600 text-white
+                                                    @elseif($order->status == 'Доставляется') bg-blue-600 text-white
+                                                    @elseif($order->status == 'Доставлен') bg-green-600 text-white
+                                                    @elseif($order->status == 'Получен') bg-emerald-600 text-white
+                                                    @else bg-gray-700 text-white @endif">
                                                     {{ $order->status }}
                                                 </span>
                                             </td>
@@ -63,14 +64,16 @@
                                                 <form action="{{ route('admin.orders.updateStatus', $order) }}" method="POST" class="flex items-center gap-2">
                                                     @csrf
                                                     @method('PATCH')
-                                                    <select name="status" class="bg-black text-white text-sm rounded border border-gray-700 p-1 focus:border-yellow-500 outline-none">
+                                                    <select name="status"
+                                                        class="bg-black text-white text-sm rounded border border-neutral-700 p-1 focus:border-yellow-500 outline-none">
                                                         <option value="Подготавливается" {{ $order->status == 'Подготавливается' ? 'selected' : '' }}>Подготавливается</option>
                                                         <option value="В ожидании" {{ $order->status == 'В ожидании' ? 'selected' : '' }}>В ожидании</option>
                                                         <option value="Доставляется" {{ $order->status == 'Доставляется' ? 'selected' : '' }}>Доставляется</option>
                                                         <option value="Доставлен" {{ $order->status == 'Доставлен' ? 'selected' : '' }}>Доставлен</option>
                                                         <option value="Получен" {{ $order->status == 'Получен' ? 'selected' : '' }}>Получен</option>
                                                     </select>
-                                                    <button type="submit" class="bg-yellow-500 text-black px-3 py-1 rounded font-bold hover:bg-yellow-400 text-sm">
+                                                    <button type="submit"
+                                                        class="bg-yellow-500 text-black px-3 py-1 rounded font-bold hover:bg-yellow-400 text-sm transition">
                                                         ОК
                                                     </button>
                                                 </form>
