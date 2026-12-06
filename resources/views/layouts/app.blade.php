@@ -12,17 +12,17 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-black text-gray-100">
-        <div class="min-h-screen bg-black flex flex-col">
+    <body class="font-sans antialiased bg-gray-50 text-gray-900">
+        <div class="min-h-screen bg-gray-50 flex flex-col">
             @include('layouts.navigation')
 
             <main class="flex-grow">
                 {{ $slot }}
             </main>
-            
-            <footer class="bg-black border-t border-neutral-900 py-6">
-                <div class="max-w-7xl mx-auto px-4 text-center text-neutral-500 text-sm">
-                    &copy; {{ date('Y') }} Магазин инструментов "Делай Сам". Все права защищены.
+
+            <footer class="bg-white border-t border-gray-200 py-6 mt-auto">
+                <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+                    &copy; {{ date('Y') }} Аренда инструментов "Делай Сам". Все права защищены.
                 </div>
             </footer>
         </div>
